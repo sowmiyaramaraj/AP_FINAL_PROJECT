@@ -11,8 +11,8 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                bat python --version
-                bat python -m pip install -r requirements.txt
+                bat 'python --version'
+                bat 'python -m pip install -r requirements.txt'
             }
         }
 
