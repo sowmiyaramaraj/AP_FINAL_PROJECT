@@ -1,31 +1,29 @@
+
 pipeline {
     agent any
 
     environment {
-<<<<<<< HEAD
-        PYTHON = "C:\Users\sowmiyaramaraj\AppData\Local\Programs\Python\Python313\python.exe"
-=======
-        PYTHON = "C:\\Users\\sowmiyaramaraj\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
->>>>>>> d7fe4f0e3f643ce2d1f91827e378f79b0b390a99
+        PYTHON = 'C:\\Users\\sowmiyaramaraj\\AppData\\Local\\Programs\\Python\\Python313\\python.exe'
     }
 
     stages {
+
         stage('Checkout') {
             steps {
-                echo 'Fetching code from Github'
+                echo 'Fetching code from GitHub'
                 checkout scm
             }
         }
 
-         stage('Install Dependencies') {
+        stage('Python Version') {
             steps {
-<<<<<<< HEAD
-                bat 'python --version'
-                bat 'python -m pip install -r requirements.txt'
-=======
                 bat '"%PYTHON%" --version'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
                 bat '"%PYTHON%" -m pip install -r requirements.txt'
->>>>>>> d7fe4f0e3f643ce2d1f91827e378f79b0b390a99
             }
         }
 
@@ -39,7 +37,6 @@ pipeline {
     post {
         always {
             echo 'Automation Test Execution Completed'
-            cleanWs()
         }
     }
 }
