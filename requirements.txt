@@ -1,2 +1,4 @@
+
 selenium==4.47.0
-pytest==9.2.0
+pytest==7.4.2
+requests
