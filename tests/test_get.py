@@ -18,4 +18,4 @@ def test_get_all_users(api_client):
     assert "id" in response.json()[0]  # Ensure that the first user has an 'id' field
     assert "name" in response.json()[0]  # Ensure that the first user has a 'name' field
 
-    print("Test for GET all users passed successfully.")
+    print("Test for GET all users passed successfully")
